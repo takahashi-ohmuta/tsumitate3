@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>積立シミュレーター</title>
+<style>
+body { font-family: sans-serif; max-width: 600px; margin: 40px auto; }
+input { margin: 5px 0; padding: 5px; width: 150px; }
+button { padding: 8px 15px; }
+.result { margin-top: 20px; font-weight: bold; }
+</style>
+</head>
+
+<body>
+
+<h2>積立シミュレーター</h2>
+
+<div>
+<label>毎月の積立金額（円）</label><br>
+<input type="number" id="monthly" value="30000"><br>
+
+<label>想定利回り（年率 %）</label><br>
+<input type="number" id="rate" value="5"><br>
+
+<label>積立期間（年）</label><br>
+<input type="number" id="years" value="20"><br><br>
+
+<button onclick="calc()">計算する</button>
+</div>
+
+<div class="result" id="result"></div>
+
+<script>
+function calc() {
+    const monthly = Number(document.getElementById("monthly").value);
+    const rate = Number(document.getElementById("rate").value);
+    const years = Number(document.getElementById("years").value);
+
+    // 金融庁方式（月利）
+    const monthlyRate = Math.pow(1 + rate/100, 1/12) - 1;
+    const n = years * 12;
+
+    const result = ((Math.pow(1 + monthlyRate, n) - 1) / monthlyRate) * monthly;
+
+    document.getElementById("result").innerHTML =
+        "将来資産額：約 " + Math.round(result).toLocaleString() + " 円";
+}
+</script>
+
+</body>
+</html>
